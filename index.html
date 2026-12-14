@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고교학점제 터틀 멘토 | 나만의 선택과목 처방전</title>
+  <!-- Google Fonts: Noto Sans KR & Jua (친근한 포인트 폰트) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ================= CSS Variables & Reset ================= */
+    :root {
+      --primary: #10B981;       /* 에메랄드 그린 (거북이 메인) */
+      --primary-dark: #059669;
+      --primary-light: #D1FAE5;
+      --secondary: #3B82F6;     /* 청량한 블루 */
+      --accent: #F59E0B;        /* 포인트 옐로우/오렌지 */
+      --bg-gradient: linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%);
+      --card-bg: #FFFFFF;
+      --text-main: #1F2937;
+      --text-sub: #4B5563;
+      --text-muted: #9CA3AF;
+      --border-color: #E5E7EB;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(16, 185, 129, 0.15);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 60px;
+      line-height: 1.6;
+    }
+
+    /* ================= Layout & Container ================= */
+    .app-container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge-2022 {
+      display: inline-block;
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    header h1 {
+      font-family: 'Jua', sans-serif;
+      font-size: 2.1rem;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    header h1 span {
+      color: var(--primary);
+    }
+
+    /* ================= Mascot Section ================= */
+    .mascot-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .speech-bubble {
+      background: var(--card-bg);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 14px 22px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      margin-bottom: 14px;
+      text-align: center;
+      max-width: 90%;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: transform 0.2s ease;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: var(--primary) transparent transparent transparent;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 8px 8px 0;
+      border-style: solid;
+      border-color: var(--card-bg) transparent transparent transparent;
+      z-index: 1;
+    }
+
+    .turtle-svg-box {
+      width: 150px;
+      height: 130px;
+      cursor: pointer;
+      animation: floatTurtle 3s ease-in-out infinite;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+
+    .turtle-svg-box:hover {
+      transform: scale(1.06);
+    }
+
+    .turtle-svg-box:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes floatTurtle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ================= Card & Form UI ================= */
+    .main-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .form-label span.req {
+      color: #EF4444;
+      margin-left: 3px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background-color: #F9FAFB;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+    }
+
+    /* Category Grid Buttons */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cat-btn {
+      background: #F9FAFB;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cat-btn .emoji {
+      font-size: 1.4rem;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      background: #ECFDF5;
+    }
+
+    .cat-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Quick Job Chips */
+    .job-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: #F3F4F6;
+      color: var(--text-sub);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .chip:hover {
+      background: #E5E7EB;
+      color: var(--text-main);
+    }
+
+    /* Error Message */
+    .error-msg {
+      color: #EF4444;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-top: 6px;
+      display: none;
+    }
+
+    /* CTA Submit Button */
+    .cta-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: 'Jua', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px -5px rgba(16, 185, 129, 0.35);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ================= Result View ================= */
+    .result-section {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mentor-banner {
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mentor-avatar-mini {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mentor-text h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .mentor-text p {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* Subject Category Sections */
+    .subject-category-block {
+      margin-bottom: 28px;
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .cat-badge {
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .badge-general { background-color: #3B82F6; } /* 일반선택: 블루 */
+    .badge-career { background-color: #10B981; }  /* 진로선택: 그린 */
+    .badge-fusion { background-color: #8B5CF6; }  /* 융합선택: 퍼플 */
+
+    .cat-desc {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .subject-card {
+      background: #F9FAFB;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+      background: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .subject-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .subject-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .grade-badge {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .subject-reason {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* Action Buttons at Bottom */
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    @media (min-width: 500px) {
+      .action-buttons {
+        flex-direction: row;
+      }
+    }
+
+    .btn-copy, .btn-reset {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-copy {
+      background-color: var(--secondary);
+      color: white;
+      border: none;
+    }
+
+    .btn-copy:hover {
+      background-color: #2563EB;
+    }
+
+    .btn-reset {
+      background-color: #FFFFFF;
+      color: var(--text-sub);
+      border: 2px solid var(--border-color);
+    }
+
+    .btn-reset:hover {
+      background-color: #F3F4F6;
+      color: var(--text-main);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(31, 41, 55, 0.95);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="badge-2022">2022 개정 교육과정 · 고교학점제 완벽 반영</div>
+      <h1>터틀 멘토의 <span>선택과목</span> 처방전</h1>
+    </header>
+
+    <!-- Mascot Area -->
+    <div class="mascot-wrapper">
+      <div class="speech-bubble" id="mascotBubble">
+        안녕! 나는 네 진로 길잡이 <b>터틀 멘토</b>야 🐢<br>학교와 꿈을 알려주면 딱 맞는 시간표를 짜줄게!
+      </div>
+      <!-- Inline Cute Turtle SVG Mascot -->
+      <div class="turtle-svg-box" id="turtleMascot" title="나를 클릭해봐!">
+        <svg viewBox="0 0 200 170" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- Shadow -->
+          <ellipse cx="100" cy="155" rx="65" ry="10" fill="rgba(16, 185, 129, 0.18)" />
+          
+          <!-- Back Flippers -->
+          <ellipse cx="52" cy="126" rx="18" ry="10" transform="rotate(-25 52 126)" fill="#34D399" stroke="#065F46" stroke-width="3"/>
+          <ellipse cx="148" cy="126" rx="18" ry="10" transform="rotate(25 148 126)" fill="#34D399" stroke="#065F46" stroke-width="3"/>
+          
+          <!-- Tail -->
+          <path d="M 32 112 Q 16 108 22 120 Q 30 124 38 118 Z" fill="#34D399" stroke="#065F46" stroke-width="3" stroke-linejoin="round"/>
+
+          <!-- Front Flippers -->
+          <ellipse cx="64" cy="135" rx="20" ry="11" transform="rotate(20 64 135)" fill="#6EE7B7" stroke="#065F46" stroke-width="3"/>
+          <ellipse cx="136" cy="135" rx="20" ry="11" transform="rotate(-20 136 135)" fill="#6EE7B7" stroke="#065F46" stroke-width="3"/>
+
+          <!-- Turtle Shell (Main Dome) -->
+          <path d="M 35 115 C 35 55, 165 55, 165 115 Z" fill="#10B981" stroke="#065F46" stroke-width="3.5"/>
+          
+          <!-- Shell Pattern (Hexagons/Lines) -->
+          <path d="M 75 72 L 125 72 L 138 96 L 100 112 L 62 96 Z" fill="#059669" stroke="#065F46" stroke-width="2.5" stroke-linejoin="round"/>
+          <line x1="75" y1="72" x2="62" y2="59" stroke="#065F46" stroke-width="2.5"/>
+          <line x1="125" y1="72" x2="138" y2="59" stroke="#065F46" stroke-width="2.5"/>
+          <line x1="62" y1="96" x2="38" y2="96" stroke="#065F46" stroke-width="2.5"/>
+          <line x1="138" y1="96" x2="162" y2="96" stroke="#065F46" stroke-width="2.5"/>
+          <line x1="100" y1="112" x2="100" y2="122" stroke="#065F46" stroke-width="2.5"/>
+
+          <!-- Shell Rim -->
+          <rect x="30" y="112" width="140" height="14" rx="7" fill="#FBBF24" stroke="#065F46" stroke-width="3"/>
+
+          <!-- Turtle Head -->
+          <g id="turtleHead">
+            <circle cx="158" cy="88" r="26" fill="#6EE7B7" stroke="#065F46" stroke-width="3.5"/>
+            <!-- Cute Glasses (Smart Mentor Vibe) -->
+            <circle cx="152" cy="84" r="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+            <circle cx="172" cy="84" r="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+            <line x1="160" y1="84" x2="164" y2="84" stroke="#1F2937" stroke-width="2.5"/>
+            <!-- Eyes -->
+            <circle cx="153" cy="84" r="3.5" fill="#1F2937"/>
+            <circle cx="173" cy="84" r="3.5" fill="#1F2937"/>
+            <circle cx="154" cy="82.5" r="1.2" fill="#FFFFFF"/>
+            <circle cx="174" cy="82.5" r="1.2" fill="#FFFFFF"/>
+            <!-- Blush -->
+            <ellipse cx="146" cy="94" rx="4.5" ry="2.5" fill="#F472B6" opacity="0.7"/>
+            <ellipse cx="176" cy="94" rx="4.5" ry="2.5" fill="#F472B6" opacity="0.7"/>
+            <!-- Smile -->
+            <path d="M 156 97 Q 162 103 168 97" fill="none" stroke="#065F46" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Graduation Cap on Shell/Head -->
+          <g transform="translate(142, 48) rotate(12)">
+            <polygon points="0,12 22,2 44,12 22,22" fill="#1F2937" stroke="#111827" stroke-width="1.5"/>
+            <path d="M 10 16 L 10 24 C 10 27, 34 27, 34 24 L 34 16" fill="#374151"/>
+            <line x1="22" y1="12" x2="38" y2="22" stroke="#F59E0B" stroke-width="2"/>
+            <circle cx="38" cy="23" r="2.5" fill="#F59E0B"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Main Card Container -->
+    <main class="main-card">
+      <!-- ================= 1. INPUT FORM VIEW ================= -->
+      <section id="inputSection">
+        <form id="recommendForm" novalidate>
+          <!-- School Name -->
+          <div class="form-group">
+            <label class="form-label" for="schoolInput">1. 재학 중인 학교명 <span class="req">*</span></label>
+            <input type="text" id="schoolInput" class="input-field" placeholder="예: 한국고등학교, 서울과학고" autocomplete="off">
+            <div class="error-msg" id="schoolError">학교명을 입력해 주세요!</div>
+          </div>
+
+          <!-- Desired Field / Major Category -->
+          <div class="form-group">
+            <label class="form-label">2. 희망 계열 선택 <span class="req">*</span></label>
+            <div class="category-grid" id="categoryGrid">
+              <button type="button" class="cat-btn active" data-cat="공학/IT">
+                <span class="emoji">💻</span>
+                <span>공학 · IT</span>
+              </button>
+              <button type="button" class="cat-btn" data-cat="의약/보건">
+                <span class="emoji">🩺</span>
+                <span>의약 · 보건</span>
+              </button>
+              <button type="button" class="cat-btn" data-cat="상경/경영">
+                <span class="emoji">📊</span>
+                <span>상경 · 경영</span>
+              </button>
+              <button type="button" class="cat-btn" data-cat="인문/사회">
+                <span class="emoji">⚖️</span>
+                <span>인문 · 사회</span>
+              </button>
+              <button type="button" class="cat-btn" data-cat="자연과학">
+                <span class="emoji">🔬</span>
+                <span>자연과학</span>
+              </button>
+              <button type="button" class="cat-btn" data-cat="예체능/교육">
+                <span class="emoji">🎨</span>
+                <span>예체능 · 교육</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Desired Job -->
+          <div class="form-group">
+            <label class="form-label" for="jobInput">3. 구체적인 희망 직업 <span class="req">*</span></label>
+            <input type="text" id="jobInput" class="input-field" placeholder="예: 인공지능 개발자, 간호사, 브랜드 마케터, 초등교사" autocomplete="off">
+            <div class="error-msg" id="jobError">희망 직업을 입력해 주세요!</div>
+            
+            <!-- Quick Sample Chips -->
+            <div class="job-chips" id="jobChips">
+              <button type="button" class="chip" data-job="인공지능 개발자">#인공지능 개발자</button>
+              <button type="button" class="chip" data-job="의사 / 의과학자">#의사</button>
+              <button type="button" class="chip" data-job="간호사">#간호사</button>
+              <button type="button" class="chip" data-job="마케터 / 경영기획자">#마케터</button>
+              <button type="button" class="chip" data-job="교사">#교사</button>
+              <button type="button" class="chip" data-job="UX/UI 디자이너">#디자이너</button>
+            </div>
+          </div>
+
+          <button type="submit" class="cta-btn">나만의 시간표 처방받기 🐢</button>
+        </form>
+      </section>
+
+      <!-- ================= 2. RESULT VIEW ================= -->
+      <section id="resultSection" class="result-section">
+        <!-- Mentor Custom Message -->
+        <div class="mentor-banner">
+          <div class="mentor-avatar-mini">
+            <span style="font-size: 2rem;">🐢</span>
+          </div>
+          <div class="mentor-text">
+            <h2 id="resultHeadline">OO고 학생을 위한 맞춤 처방전</h2>
+            <p id="resultEncouragement">꿈을 향한 멋진 첫걸음을 응원해!</p>
+          </div>
+        </div>
+
+        <!-- Dynamic Subject Lists -->
+        <div id="subjectsContainer"></div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button type="button" class="btn-copy" id="copyBtn">
+            <span>📋</span> 결과 텍스트로 복사하기
+          </button>
+          <button type="button" class="btn-reset" id="resetBtn">
+            <span>🔄</span> 다른 진로로 다시 테스트하기
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      본 추천 결과는 2022 개정 교육과정(고교학점제) 편제를 기준으로 제작되었습니다.<br>
+      실제 수강 신청 시 재학 중인 학교의 개설 과목 및 대학별 권장과목을 함께 확인하세요.
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">클립보드에 복사되었습니다!</div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 2022 개정 교육과정(고교학점제) 맞춤형 선택과목 데이터베이스
+     * - 일반선택 / 진로선택 / 융합선택으로 분류
+     * - 계열별 표준 데이터베이스 + 특정 직업 키워드 매칭 데이터베이스
+     * =========================================================================
+     */
+    const CURRICULUM_DB = {
+      // 1. 계열별 표준 권장 과목 (키워드 매칭이 없을 때 기본 출력)
+      categories: {
+        "공학/IT": {
+          general: [
+            { name: "미적분Ⅰ", grade: "2학년 권장", reason: "공학 문제 해결과 데이터 변화율 분석의 핵심이 되는 수학적 기초를 다집니다." },
+            { name: "확률과 통계", grade: "2학년 권장", reason: "알고리즘 성능 분석, 데이터 처리 및 공학적 불확실성 모델링에 필수적입니다." },
+            { name: "물리학", grade: "2학년 권장", reason: "역학, 전자기학 등 모든 공학 분야의 근간이 되는 자연 법칙을 이해합니다." },
+            { name: "정보", grade: "2학년 권장", reason: "컴퓨팅 사고력과 프로그래밍 기초를 익혀 디지털 문제 해결 역량을 기릅니다." }
+          ],
+          career: [
+            { name: "미적분Ⅱ", grade: "3학년 권장", reason: "초월함수의 미적분을 통해 심화 공학 설계 및 정밀 시뮬레이션 역량을 키웁니다." },
+            { name: "기하", grade: "2~3학년 권장", reason: "공간벡터와 이차곡선을 학습하여 3D 그래픽스, 로봇 제어, CAD 설계의 토대를 마련합니다." },
+            { name: "인공지능 기초", grade: "2~3학년 권장", reason: "머신러닝과 딥러닝의 원리를 이해하고 실제 데이터로 AI 모델을 구현해 봅니다." },
+            { name: "역학과 에너지", grade: "3학년 권장", reason: "물리학 심화 과목으로 기계, 전자, 신소재 등 공학 전공 적합성을 드러냅니다." }
+          ],
+          fusion: [
+            { name: "인공지능 수학", grade: "3학년 권장", reason: "행렬, 벡터, 최적화 이론이 AI 알고리즘에 어떻게 적용되는지 탐구합니다." },
+            { name: "데이터 과학", grade: "2~3학년 권장", reason: "빅데이터 수집·분석·시각화 전 과정을 실습하며 데이터 기반 의사결정 능력을 기릅니다." }
+          ]
+        },
+        "의약/보건": {
+          general: [
+            { name: "생명과학", grade: "2학년 권장", reason: "인체의 항상성, 유전, 생명 현상의 기본 원리를 익히는 의약학 계열의 핵심 과목입니다." },
+            { name: "화학", grade: "2학년 권장", reason: "물질의 구조와 화학 반응을 이해하여 약리 작용 및 생화학 기초를 다집니다." },
+            { name: "미적분Ⅰ", grade: "2학년 권장", reason: "약물 농도 변화 및 생체 데이터 분석에 필요한 수리적 사고력을 기릅니다." },
+            { name: "확률과 통계", grade: "2학년 권장", reason: "임상 실험 결과 해석과 역학 조사, 보건 통계 분석에 필수적인 과목입니다." }
+          ],
+          career: [
+            { name: "세포와 물질대사", grade: "3학년 권장", reason: "생명과학 심화 과목으로 세포 호흡과 효소 작용 등 의생명 전공의 핵심 개념을 배웁니다." },
+            { name: "생물의 유전", grade: "3학년 권장", reason: "유전자 발현과 생명공학 기술을 탐구하여 정밀의료 및 신약 개발 역량을 보여줍니다." },
+            { name: "화학 반응의 세계", grade: "3학년 권장", reason: "산·염기 평형과 반응 속도를 심화 학습하여 인체 내 화학적 균형을 이해합니다." },
+            { name: "보건", grade: "2~3학년 권장", reason: "질병 예방, 응급처치, 공중보건 체계를 학습하여 의료인으로서의 실무 감각을 익힙니다." }
+          ],
+          fusion: [
+            { name: "과학의 역사와 문화", grade: "2~3학년 권장", reason: "의과학 발전사와 생명윤리 이슈를 비판적으로 성찰하며 의료 윤리 의식을 함양합니다." },
+            { name: "기후변화와 환경생태", grade: "3학년 권장", reason: "환경 변화가 인류 건강과 감염병 확산에 미치는 영향을 융합적으로 탐구합니다." }
+          ]
+        },
+        "상경/경영": {
+          general: [
+            { name: "확률과 통계", grade: "2학년 권장", reason: "시장 조사, 금융 리스크 평가, 경영 데이터 분석에 가장 많이 쓰이는 수학 과목입니다." },
+            { name: "경제", grade: "2학년 권장", reason: "시장 원리, 거시경제 지표, 금융 정책을 이해하여 비즈니스 안목을 넓힙니다." },
+            { name: "미적분Ⅰ", grade: "2학년 권장", reason: "한계비용·한계효용 분석 및 최적화 모델 등 현대 경제·경영학의 수리적 도구를 익힙니다." },
+            { name: "영어 독해와 작문", grade: "2학년 권장", reason: "글로벌 비즈니스 환경에서 원서 자료 해석과 영문 보고서 작성 역량을 기릅니다." }
+          ],
+          career: [
+            { name: "경제 수학", grade: "3학년 권장", reason: "이자율, 환율, 함수와 미분을 경제 현상에 직접 적용하며 상경계열 전공 적합성을 입증합니다." },
+            { name: "사회문제 탐구", grade: "2~3학년 권장", reason: "ESG 경영, 불평등, 소비자 트렌드 등 사회 현상을 분석하고 비즈니스 솔루션을 도출합니다." },
+            { name: "국제 관계의 이해", grade: "3학년 권장", reason: "글로벌 공급망과 무역 분쟁 등 국제 정세가 기업 경영에 미치는 영향을 파악합니다." }
+          ],
+          fusion: [
+            { name: "금융과 경제생활", grade: "2~3학년 권장", reason: "자산 관리, 투자 원리, 합리적 의사결정을 실습하며 실전 금융 감각을 키웁니다." },
+            { name: "데이터 과학", grade: "3학년 권장", reason: "소비자 행동 데이터를 수집·분석하여 데이터 기반 경영 전략을 수립하는 역량을 기릅니다." }
+          ]
+        },
+        "인문/사회": {
+          general: [
+            { name: "사회·문화", grade: "2학년 권장", reason: "사회 현상을 바라보는 다양한 관점과 연구 방법을 익히는 사회과학의 기본 과목입니다." },
+            { name: "정치와 법", grade: "2학년 권장", reason: "민주주의 원리와 법적 사고력을 길러 공공정책, 법조, 언론 분야의 토대를 다집니다." },
+            { name: "세계사", grade: "2학년 권장", reason: "인류 문명의 흐름과 국제 질서의 형성 과정을 이해하여 인문학적 통찰력을 키웁니다." },
+            { name: "윤리와 사상", grade: "2학년 권장", reason: "동서양의 핵심 사상을 탐구하며 인간과 사회에 대한 깊이 있는 가치관을 정립합니다." }
+          ],
+          career: [
+            { name: "사회문제 탐구", grade: "2~3학년 권장", reason: "관심 있는 사회 이슈를 선정해 자료를 수집·분석하는 소논문형 탐구 역량을 보여줍니다." },
+            { name: "고전과 윤리", grade: "3학년 권장", reason: "원전 강독을 통해 비판적 독해력과 논리적 사고력을 한 단계 끌어올립니다." },
+            { name: "심화 영어 독해와 작문", grade: "3학년 권장", reason: "인문·사회 분야의 심도 있는 영어 텍스트를 분석하고 논리적으로 에세이를 작성합니다." }
+          ],
+          fusion: [
+            { name: "매체 의사소통", grade: "2~3학년 권장", reason: "뉴미디어 환경에서의 정보 리터러시와 설득력 있는 커뮤니케이션 능력을 기릅니다." },
+            { name: "역사로 탐구하는 현대 세계", grade: "3학년 권장", reason: "현대 사회의 갈등과 현안을 역사적 맥락과 연결해 입체적으로 해석합니다." }
+          ]
+        },
+        "자연과학": {
+          general: [
+            { name: "미적분Ⅰ", grade: "2학년 권장", reason: "자연 현상의 연속적인 변화를 수학적으로 모델링하는 필수 기초 과목입니다." },
+            { name: "물리학", grade: "2학년 권장", reason: "물질과 에너지의 기본 법칙을 탐구하며 과학적 사고의 틀을 세웁니다." },
+            { name: "화학", grade: "2학년 권장", reason: "원자와 분자 수준의 상호작용을 이해하여 모든 자연과학의 연결고리를 익힙니다." },
+            { name: "생명과학", grade: "2학년 권장", reason: "생명 시스템의 정교한 메커니즘을 탐구하며 기초과학 연구 역량을 기릅니다." }
+          ],
+          career: [
+            { name: "미적분Ⅱ", grade: "3학년 권장", reason: "자연과학 대학 진학 후 전공 수학을 이수하기 위한 가장 중요한 심화 과목입니다." },
+            { name: "물질과 에너지", grade: "3학년 권장", reason: "화학 심화 과목으로 열역학과 화학 평형을 깊이 있게 다루며 실험 설계 역량을 키웁니다." },
+            { name: "지구시스템과학", grade: "3학년 권장", reason: "기후, 해양, 우주를 아우르는 거시적 자연 현상을 과학적으로 분석합니다." }
+          ],
+          fusion: [
+            { name: "과학의 역사와 문화", grade: "2~3학년 권장", reason: "패러다임의 전환 과정을 탐구하며 과학 연구의 본질과 창의적 발상법을 배웁니다." },
+            { name: "융합과학 탐구", grade: "3학년 권장", reason: "물리·화학·생명·지구과학의 경계를 넘나드는 프로젝트 실험을 수행합니다." }
+          ]
+        },
+        "예체능/교육": {
+          general: [
+            { name: "문학", grade: "2학년 권장", reason: "인간의 감정과 삶을 깊이 공감하고 창의적 표현력과 예술적 감수성을 기릅니다." },
+            { name: "사회·문화", grade: "2학년 권장", reason: "교육 현장과 문화·예술 트렌드가 사회와 어떻게 상호작용하는지 이해합니다." },
+            { name: "체육 / 음악 / 미술", grade: "2학년 권장", reason: "전공 분야의 기초 실기 역량과 이론적 배경을 탄탄하게 다집니다." },
+            { name: "확률과 통계", grade: "2학년 권장", reason: "교육 평가 분석이나 스포츠 데이터 과학, 미디어 트렌드 해석에 유용합니다." }
+          ],
+          career: [
+            { name: "교육학", grade: "2~3학년 권장", reason: "교육의 본질과 학습자 발달 과정을 이해하여 예비 교육자로서의 자질을 키웁니다." },
+            { name: "심리학", grade: "2~3학년 권장", reason: "인간의 행동과 심리를 과학적으로 이해하여 교육·디자인·코칭 역량을 높입니다." },
+            { name: "미술 창작 / 음악 연주와 창작", grade: "3학년 권장", reason: "자신만의 독창적인 포트폴리오와 작품 세계를 구축하는 심화 과목입니다." }
+          ],
+          fusion: [
+            { name: "매체 의사소통", grade: "2~3학년 권장", reason: "디지털 콘텐츠 기획과 시각·청각적 스토리텔링 능력을 함양합니다." },
+            { name: "스포츠 문화 / 미술과 매체", grade: "3학년 권장", reason: "예술과 체육을 현대 디지털 기술 및 산업과 연결해 융합적 안목을 넓힙니다." }
+          ]
+        }
+      },
+
+      // 2. 특정 직업 키워드 맞춤형 특화 데이터 (우선 매칭)
+      keywords: [
+        {
+          matches: ["개발자", "인공지능", "ai", "프로그래머", "소프트웨어", "sw", "데이터", "보안", "해커", "컴퓨터"],
+          titleTag: "SW · AI · 데이터 엔지니어 특화 처방",
+          general: [
+            { name: "정보", grade: "2학년 권장", reason: "알고리즘 설계와 프로그래밍 언어의 기초를 다지는 필수 핵심 과목입니다." },
+            { name: "미적분Ⅰ", grade: "2학년 권장", reason: "머신러닝의 경사하강법 등 최적화 알고리즘의 수학적 원리를 이해합니다." },
+            { name: "확률과 통계", grade: "2학년 권장", reason: "데이터 분포 분석, 베이즈 정리 등 AI 모델링과 데이터 사이언스의 뼈대가 됩니다." },
+            { name: "물리학", grade: "2학년 권장", reason: "하드웨어 아키텍처, 게임 물리 엔진, 센서 네트워크 이해를 돕습니다." }
+          ],
+          career: [
+            { name: "인공지능 기초", grade: "2~3학년 권장", reason: "신경망, 컴퓨터 비전, 자연어 처리 등 최신 AI 기술을 직접 실습합니다." },
+            { name: "기하", grade: "3학년 권장", reason: "벡터와 행렬 공간 개념을 익혀 컴퓨터 그래픽스와 딥러닝 연산을 완벽히 이해합니다." },
+            { name: "미적분Ⅱ", grade: "3학년 권장", reason: "컴퓨터공학부 진학 시 1학년 전공 수학을 수월하게 따라가기 위한 필수 관문입니다." }
+          ],
+          fusion: [
+            { name: "인공지능 수학", grade: "3학년 권장", reason: "텍스트·이미지 데이터가 벡터로 변환되어 AI가 학습하는 수학적 구조를 탐구합니다." },
+            { name: "데이터 과학", grade: "2~3학년 권장", reason: "실제 공공데이터를 분석하고 시각화하는 프로젝트를 통해 개발자 포트폴리오를 완성합니다." }
+          ]
+        },
+        {
+          matches: ["의사", "의대", "의예", "치과", "치의", "한의", "수의", "의과학"],
+          titleTag: "의학 · 의생명 과학 인재 특화 처방",
+          general: [
+            { name: "생명과학", grade: "2학년 권장", reason: "인체 생리학과 유전학의 기본기를 다지는 의학 계열의 절대적 필수 과목입니다." },
+            { name: "화학", grade: "2학년 권장", reason: "생체 내 화학 반응과 대사 과정을 이해하기 위한 필수 기초 과학입니다." },
+            { name: "미적분Ⅰ", grade: "2학년 권장", reason: "의학 연구 논문 해석과 생체 신호 변화율 분석에 필요한 수리 역량을 기릅니다." },
+            { name: "확률과 통계", grade: "2학년 권장", reason: "의학 통계와 임상시험 유의성 검증을 이해하는 데 반드시 필요합니다." }
+          ],
+          career: [
+            { name: "세포와 물질대사", grade: "3학년 권장", reason: "세포 소기관의 기능과 에너지 대사를 심화 탐구하여 본과 기초의학 학습을 준비합니다." },
+            { name: "생물의 유전", grade: "3학년 권장", reason: "분자생물학과 유전자 치료 원리를 익혀 미래 정밀의학 역량을 드러냅니다." },
+            { name: "화학 반응의 세계", grade: "3학년 권장", reason: "완충 용액과 반응 속도론을 통해 혈액의 pH 조절 등 인체 화학을 깊이 이해합니다." }
+          ],
+          fusion: [
+            { name: "과학의 역사와 문화", grade: "3학년 권장", reason: "의료 윤리, 생명 존중, AI 의료 도입 등 미래 의사가 직면할 딜레마를 성찰합니다." },
+            { name: "데이터 과학", grade: "3학년 권장", reason: "의료 빅데이터 분석과 정밀 진단 트렌드에 발맞춘 융합형 의과학자 역량을 키웁니다." }
+          ]
+        },
+        {
+          matches: ["간호", "보건", "물리치료", "임상병리", "약사", "약학", "바이오", "신약"],
+          titleTag: "보건 · 간호 · 약학 · 바이오 특화 처방",
+          general: [
+            { name: "생명과학", grade: "2학년 권장", reason: "인체 구조와 면역 체계를 이해하여 환자 간호 및 약물 기전 학습의 토대를 만듭니다." },
+            { name: "화학", grade: "2학년 권장", reason: "약물 성분 분석과 체내 화학 반응을 이해하는 약학·보건 계열의 핵심 과목입니다." },
+            { name: "확률과 통계", grade: "2학년 권장", reason: "보건의료 통계와 근거 기반 간호(EBN) 연구 자료를 해석하는 능력을 기릅니다." },
+            { name: "사회·문화", grade: "2학년 권장", reason: "환자와의 공감적 소통 및 의료 복지 제도를 이해하는 따뜻한 시선을 기릅니다." }
+          ],
+          career: [
+            { name: "보건", grade: "2~3학년 권장", reason: "감염병 관리, 응급처치, 건강 증진 프로그램을 직접 탐구하며 전공 열정을 보여줍니다." },
+            { name: "세포와 물질대사", grade: "3학년 권장", reason: "생명과학 심화 지식을 습득하여 대학 전공 수업인 해부생리학·병리학에 대비합니다." },
+            { name: "화학 반응의 세계", grade: "3학년 권장", reason: "약학 및 바이오 분야 지원 시 화학적 탐구 깊이를 증명하는 가장 강력한 과목입니다." }
+          ],
+          fusion: [
+            { name: "기후변화와 환경생태", grade: "3학년 권장", reason: "환경 유해 물질과 신종 감염병 등 보건 환경 이슈를 융합적으로 분석합니다." },
+            { name: "매체 의사소통", grade: "2~3학년 권장", reason: "대중을 대상으로 한 올바른 건강 정보 전달 및 환자 커뮤니케이션 능력을 키웁니다." }
+          ]
+        },
+        {
+          matches: ["마케터", "마케팅", "경영", "ceo", "창업", "금융", "회계", "경제", "무역", "광고"],
+          titleTag: "비즈니스 · 마케팅 · 금융 리더 특화 처방",
+          general: [
+            { name: "경제", grade: "2학년 권장", reason: "수요·공급 법칙, 금리와 환율 등 시장 전체를 읽는 거시적 비즈니스 감각을 익힙니다." },
+            { name: "확률과 통계", grade: "2학년 권장", reason: "A/B 테스트, 소비자 설문 분석, 금융 포트폴리오 리스크 관리에 필수적입니다." },
+            { name: "사회·문화", grade: "2학년 권장", reason: "세대별 소비 트렌드와 대중문화 현상을 분석하여 타깃 마케팅 전략을 세웁니다." },
+            { name: "미적분Ⅰ", grade: "2학년 권장", reason: "수익 극대화와 비용 최소화를 계산하는 경영과학 및 경제학의 핵심 도구입니다." }
+          ],
+          career: [
+            { name: "경제 수학", grade: "3학년 권장", reason: "복리 계산, 탄력성, 최적화 함수를 실전 경제 데이터에 적용해 상경계열 역량을 입증합니다." },
+            { name: "심리학", grade: "2~3학년 권장", reason: "소비자 심리와 행동경제학의 원리를 이해하여 마음을 사로잡는 브랜딩을 기획합니다." },
+            { name: "사회문제 탐구", grade: "3학년 권장", reason: "친환경 소비, 공정무역 등 지속가능한 ESG 경영 아이디어를 탐구합니다." }
+          ],
+          fusion: [
+            { name: "금융과 경제생활", grade: "2~3학년 권장", reason: "기업 재무와 개인 자산 관리의 원리를 배우며 실전 경제 감각을 완성합니다." },
+            { name: "데이터 과학", grade: "3학년 권장", reason: "SNS 트렌드와 고객 구매 데이터를 분석하는 데이터 드리븐 마케터로 성장합니다." }
+          ]
+        },
+        {
+          matches: ["교사", "선생님", "교수", "교육", "사범"],
+          titleTag: "미래 교육자 · 사범계열 특화 처방",
+          general: [
+            { name: "문학", grade: "2학년 권장", reason: "학생들과 깊이 소통하고 풍부한 언어 표현력을 기르는 모든 교사의 기본 소양입니다." },
+            { name: "사회·문화", grade: "2학년 권장", reason: "다문화 사회, 교육 격차 등 교육 현장을 둘러싼 사회 구조적 맥락을 이해합니다." },
+            { name: "확률과 통계", grade: "2학년 권장", reason: "학생 성취도 평가 분석과 교육 연구 데이터를 올바르게 해석하는 역량을 키웁니다." },
+            { name: "윤리와 사상", grade: "2학년 권장", reason: "올바른 교육철학을 세우고 학생들의 인성 교육을 이끌어갈 가치관을 정립합니다." }
+          ],
+          career: [
+            { name: "교육학", grade: "2~3학년 권장", reason: "교육과정, 교수법, 교육심리를 미리 접하며 예비 교사로서의 확고한 진로 의지를 보여줍니다." },
+            { name: "심리학", grade: "2~3학년 권장", reason: "청소년기 인지·정서 발달을 이해하여 학생 맞춤형 생활지도를 수행할 역량을 기릅니다." },
+            { name: "사회문제 탐구", grade: "3학년 권장", reason: "디지털 전환 시대의 교육 혁신 방안을 주제로 깊이 있는 탐구 보고서를 작성해 봅니다." }
+          ],
+          fusion: [
+            { name: "매체 의사소통", grade: "2~3학년 권장", reason: "에듀테크와 디지털 미디어를 활용한 창의적인 수업 설계 능력을 함양합니다." },
+            { name: "인간과 심리", grade: "3학년 권장", reason: "다양한 기질의 학습자를 존중하고 공감적 상담을 이끄는 교사의 소통 역량을 높입니다." }
+          ]
+        },
+        {
+          matches: ["디자이너", "디자인", "ux", "ui", "웹툰", "애니", "영상", "pd", "미디어", "건축"],
+          titleTag: "크리에이티브 디자인 · 미디어 특화 처방",
+          general: [
+            { name: "미술", grade: "2학년 권장", reason: "조형 원리와 색채 감각을 익혀 모든 시각 디자인과 공간 연출의 기초를 다집니다." },
+            { name: "사회·문화", grade: "2학년 권장", reason: "대중의 라이프스타일과 문화적 코드를 읽어내어 공감받는 콘텐츠를 기획합니다." },
+            { name: "정보", grade: "2학년 권장", reason: "인터랙티브 디자인, 웹·앱 UI 구현, 디지털 툴 활용을 위한 컴퓨팅 기초를 익힙니다." },
+            { name: "기하", grade: "2~3학년 권장", reason: "(건축·산업·3D 디자인 희망 시 필수) 공간 지각력과 입체 투시 원리를 수학적으로 이해합니다." }
+          ],
+          career: [
+            { name: "미술 창작", grade: "3학년 권장", reason: "자신만의 독창적인 콘셉트를 기획하고 작품으로 구현하며 포트폴리오의 완성도를 높입니다." },
+            { name: "심리학", grade: "2~3학년 권장", reason: "사용자 경험(UX) 설계의 핵심인 인간의 인지 과정과 시선 흐름, 감성 반응을 이해합니다." },
+            { name: "인공지능 기초", grade: "3학년 권장", reason: "생성형 AI 툴을 디자인 워크플로우에 접목하는 차세대 크리에이터 역량을 기릅니다." }
+          ],
+          fusion: [
+            { name: "미술과 매체", grade: "2~3학년 권장", reason: "그래픽, 영상, 뉴미디어 아트를 넘나들며 현대 시각 문화의 표현 기법을 탐구합니다." },
+            { name: "매체 의사소통", grade: "2~3학년 권장", reason: "스토리텔링 기획력과 시청각 메시지를 효과적으로 전달하는 연출 역량을 키웁니다." }
+          ]
+        },
+        {
+          matches: ["변호사", "검사", "판사", "법조", "법학", "외교", "행정", "공무원", "기자", "언론", "아나운서"],
+          titleTag: "법학 · 공공정책 · 언론미디어 특화 처방",
+          general: [
+            { name: "정치와 법", grade: "2학년 권장", reason: "헌법, 민법, 형법의 기본 원리와 입법·사법 시스템을 익히는 가장 핵심적인 과목입니다." },
+            { name: "사회·문화", grade: "2학년 권장", reason: "사회 갈등의 구조적 원인을 분석하고 합리적인 공공정책 대안을 모색합니다." },
+            { name: "경제", grade: "2학년 권장", reason: "공정거래, 금융 규제, 조세 정책 등 현대 법조·행정·언론에서 필수적인 경제 지식을 쌓습니다." },
+            { name: "화법과 언어", grade: "2학년 권장", reason: "논리적인 변론, 정확한 기사 작성, 설득력 있는 스피치의 토대를 다집니다." }
+          ],
+          career: [
+            { name: "사회문제 탐구", grade: "2~3학년 권장", reason: "법적 쟁점이나 사회적 딜레마를 심층 분석하여 논리적 글쓰기와 리서치 역량을 입증합니다." },
+            { name: "국제 관계의 이해", grade: "3학년 권장", reason: "국제법, 통상 분쟁, 글로벌 외교 이슈를 다루며 시야를 세계로 확장합니다." },
+            { name: "고전과 윤리", grade: "3학년 권장", reason: "정의란 무엇인가에 대한 철학적 고전을 읽으며 법조인·언론인의 직업 윤리를 확립합니다." }
+          ],
+          fusion: [
+            { name: "매체 의사소통", grade: "2~3학년 권장", reason: "팩트체크, 여론 형성 과정, 미디어 법제를 이해하며 비판적 리터러시를 완성합니다." },
+            { name: "역사로 탐구하는 현대 세계", grade: "3학년 권장", reason: "현대 정치·외교 갈등의 역사적 뿌리를 추적하여 통찰력 있는 분석가를 준비합니다." }
+          ]
+        }
+      ]
+    };
+
+    // ================= DOM Elements =================
+    const form = document.getElementById("recommendForm");
+    const schoolInput = document.getElementById("schoolInput");
+    const jobInput = document.getElementById("jobInput");
+    const schoolError = document.getElementById("schoolError");
+    const jobError = document.getElementById("jobError");
+    const categoryGrid = document.getElementById("categoryGrid");
+    const catButtons = document.querySelectorAll(".cat-btn");
+    const jobChips = document.querySelectorAll(".chip");
+    
+    const inputSection = document.getElementById("inputSection");
+    const resultSection = document.getElementById("resultSection");
+    const resultHeadline = document.getElementById("resultHeadline");
+    const resultEncouragement = document.getElementById("resultEncouragement");
+    const subjectsContainer = document.getElementById("subjectsContainer");
+    
+    const copyBtn = document.getElementById("copyBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const toast = document.getElementById("toast");
+
+    const turtleMascot = document.getElementById("turtleMascot");
+    const mascotBubble = document.getElementById("mascotBubble");
+
+    // ================= State =================
+    let selectedCategory = "공학/IT";
+    let currentResultData = null;
+
+    // ================= Interactive Mascot Quotes =================
+    const mascotQuotes = [
+      "고교학점제는 네가 직접 시간표를 디자인하는 멋진 제도야! 🐢✨",
+      "아직 꿈이 정확하지 않아도 괜찮아! 관심 있는 계열부터 선택해 봐 😊",
+      "일반선택으로 기본기를 다지고, 진로선택으로 전공 매력을 뽐내보자! 📚",
+      "너만의 강점이 빛나는 시간표, 터틀 멘토가 꼼꼼히 처방해 줄게! 🩺"
+    ];
+    let quoteIdx = 0;
+
+    turtleMascot.addEventListener("click", () => {
+      quoteIdx = (quoteIdx + 1) % mascotQuotes.length;
+      mascotBubble.style.transform = "scale(0.95)";
+      setTimeout(() => {
+        mascotBubble.innerHTML = mascotQuotes[quoteIdx];
+        mascotBubble.style.transform = "scale(1)";
+      }, 120);
+    });
+
+    // ================= Category Selection =================
+    catButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        catButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCategory = btn.dataset.cat;
+      });
+    });
+
+    // ================= Quick Job Chips =================
+    jobChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        jobInput.value = chip.dataset.job;
+        jobError.style.display = "none";
+        
+        // Auto-select matching category for better UX
+        const job = chip.dataset.job;
+        if (job.includes("개발자")) selectCategoryUI("공학/IT");
+        else if (job.includes("의사") || job.includes("간호사")) selectCategoryUI("의약/보건");
+        else if (job.includes("마케터")) selectCategoryUI("상경/경영");
+        else if (job.includes("교사") || job.includes("디자이너")) selectCategoryUI("예체능/교육");
+      });
+    });
+
+    function selectCategoryUI(catName) {
+      catButtons.forEach(btn => {
+        if (btn.dataset.cat === catName) {
+          btn.click();
+        }
+      });
+    }
+
+    // ================= Recommendation Algorithm =================
+    function getRecommendations(school, category, job) {
+      const normalizedJob = job.toLowerCase().replace(/\s+/g, "");
+      
+      // 1. Check keyword database first
+      let matchedKeywordObj = null;
+      for (const item of CURRICULUM_DB.keywords) {
+        if (item.matches.some(kw => normalizedJob.includes(kw))) {
+          matchedKeywordObj = item;
+          break;
+        }
+      }
+
+      // 2. Fallback to selected category if no keyword matches
+      const sourceData = matchedKeywordObj || CURRICULUM_DB.categories[category];
+      const badgeLabel = matchedKeywordObj ? matchedKeywordObj.titleTag : `${category} 계열 표준 권장`;
+
+      return {
+        school,
+        category,
+        job,
+        badgeLabel,
+        isKeywordMatched: Boolean(matchedKeywordObj),
+        general: sourceData.general,
+        career: sourceData.career,
+        fusion: sourceData.fusion
+      };
+    }
+
+    // ================= Render Result UI =================
+    function renderResult(data) {
+      currentResultData = data;
+
+      // Update Mascot Bubble & Banner
+      mascotBubble.innerHTML = `짠! <b>${data.school}</b> 예비 <b>${data.job}</b>를 위한<br>맞춤형 선택과목 처방전이 완성됐어! 🎉`;
+      
+      resultHeadline.textContent = `🏫 ${data.school} · 희망 직업 [${data.job}]`;
+      resultEncouragement.innerHTML = data.isKeywordMatched
+        ? `<strong>"${data.job}"</strong> 진로에 최적화된 <strong>[${data.badgeLabel}]</strong> 리스트야! 일반선택으로 탄탄한 기초를 세우고, 진로·융합선택 과목의 세부능력 및 특기사항(세특)에서 너만의 탐구 역량을 마음껏 보여줘!`
+        : `<strong>[${data.category}]</strong> 계열의 핵심 역량을 키우면서 <strong>"${data.job}"</strong>의 꿈을 구체화할 수 있는 표준 과목들이야! 수업 시간의 탐구 주제를 네 희망 직업과 연결해 보면 최고의 학생부가 될 거야!`;
+
+      // Render Subject Categories
+      const sections = [
+        {
+          key: "general",
+          title: "일반선택 과목",
+          badgeClass: "badge-general",
+          desc: "수능 출제 범위와 직결되며, 전공 수학에 필요한 탄탄한 기초 학력을 다지는 과목"
+        },
+        {
+          key: "career",
+          title: "진로선택 과목",
+          badgeClass: "badge-career",
+          desc: "희망 전공에 대한 깊이 있는 관심과 심화 탐구 역량을 증명하는 핵심 과목"
+        },
+        {
+          key: "fusion",
+          title: "융합선택 과목",
+          badgeClass: "badge-fusion",
+          desc: "실생활 문제 해결과 타 학문과의 융합적 사고력을 보여주는 최신 트렌드 과목"
+        }
+      ];
+
+      subjectsContainer.innerHTML = sections.map(sec => {
+        const list = data[sec.key];
+        const cardsHTML = list.map(subj => `
+          <div class="subject-card">
+            <div class="subject-top">
+              <span class="subject-title">${subj.name}</span>
+              <span class="grade-badge">${subj.grade}</span>
+            </div>
+            <p class="subject-reason">${subj.reason}</p>
+          </div>
+        `).join("");
+
+        return `
+          <div class="subject-category-block">
+            <div class="cat-header">
+              <span class="cat-badge ${sec.badgeClass}">${sec.title}</span>
+              <span class="cat-desc">${sec.desc}</span>
+            </div>
+            <div class="subject-grid">
+              ${cardsHTML}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Switch View
+      inputSection.style.display = "none";
+      resultSection.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ================= Form Submit Handler =================
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      
+      const school = schoolInput.value.trim();
+      const job = jobInput.value.trim();
+      let isValid = true;
+
+      if (!school) {
+        schoolError.style.display = "block";
+        schoolInput.focus();
+        isValid = false;
+      } else {
+        schoolError.style.display = "none";
+      }
+
+      if (!job) {
+        jobError.style.display = "block";
+        if (isValid) jobInput.focus();
+        isValid = false;
+      } else {
+        jobError.style.display = "none";
+      }
+
+      if (!isValid) return;
+
+      const recommendation = getRecommendations(school, selectedCategory, job);
+      renderResult(recommendation);
+    });
+
+    // Clear errors on typing
+    schoolInput.addEventListener("input", () => schoolError.style.display = "none");
+    jobInput.addEventListener("input", () => jobError.style.display = "none");
+
+    // ================= Copy Result to Clipboard =================
+    copyBtn.addEventListener("click", async () => {
+      if (!currentResultData) return;
+
+      const d = currentResultData;
+      const formatList = (arr) => arr.map(s => `  • ${s.name} (${s.grade}): ${s.reason}`).join("\n");
+
+      const copyText = [
+        `🐢 [터틀 멘토의 고교학점제 선택과목 처방전]`,
+        `🏫 학교: ${d.school}`,
+        `🎯 희망 계열/직업: ${d.category} / ${d.job}`,
+        ``,
+        `📘 [일반선택 과목]`,
+        formatList(d.general),
+        ``,
+        `📗 [진로선택 과목]`,
+        formatList(d.career),
+        ``,
+        `📙 [융합선택 과목]`,
+        formatList(d.fusion),
+        ``,
+        `✨ 2022 개정 교육과정 기반 맞춤형 추천 결과`
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(copyText);
+        showToast("추천 과목 리스트가 클립보드에 복사되었습니다! 📋");
+      } catch (err) {
+        // Fallback for older browsers
+        const textarea = document.createElement("textarea");
+        textarea.value = copyText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        showToast("추천 과목 리스트가 클립보드에 복사되었습니다! 📋");
+      }
+    });
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    // ================= Reset Test Handler =================
+    resetBtn.addEventListener("click", () => {
+      resultSection.style.display = "none";
+      inputSection.style.display = "block";
+      mascotBubble.innerHTML = `또 다른 꿈이 궁금해졌구나? 🐢<br>새로운 희망 계열이나 직업을 알려줘!`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
